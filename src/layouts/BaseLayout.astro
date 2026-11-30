@@ -7,9 +7,10 @@ import '@/styles/global.css'
 interface Props {
   title?: string
   description?: string
+  contentWidth?: number
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props
+const { title, description = SITE_DESCRIPTION, contentWidth } = Astro.props
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
@@ -23,6 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -33,7 +35,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
   <body>
     <Header />
     <main>
-      <div class="container">
+      <div class="container" style={contentWidth ? { '--max-width': `${contentWidth}px` } : undefined}>
         <slot />
       </div>
     </main>
