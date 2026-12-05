@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { Content as Intro } from '@/content/resume.md'
+import { Content as Woodpecker } from '@/content/resume/woodpecker.md'
+import { Content as Pier } from '@/content/resume/pier.md'
+import { Content as Skills } from '@/content/resume/skills.md'
+
+// 좌우 여백을 포함한 이력서 최대 폭 (px)
+const resumeWidth = 750
+---
+
+<BaseLayout contentWidth={resumeWidth} title="Resume" description="프런트엔드 개발자 신지연의 이력서와 경력기술서. React, Next.js, TypeScript 기반 콘텐츠 서비스와 제작 도구 개발 경험을 소개합니다.">
+  <link slot="head" rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" />
+  <article class="resume">
+    <Intro />
+    <h2>Work Experience</h2>
+    <section class="company" aria-labelledby="woodpecker">
+      <header>
+        <h3 id="woodpecker">딱따구리</h3>
+        <p>Frontend Engineer<br />2023.03 - 2026.05</p>
+      </header>
+      <div><Woodpecker /></div>
+    </section>
+    <section class="company" aria-labelledby="pier">
+      <header>
+        <h3 id="pier">피어코퍼레이션</h3>
+        <p>Frontend Engineer<br />2020.03 - 2023.01</p>
+      </header>
+      <div><Pier /></div>
+    </section>
+    <Skills />
+  </article>
+</BaseLayout>
+
+<style>
+  .resume {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "system-ui", system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: calc(31px - 0.2rem);
+    color: #22201c;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .resume :global(h1) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-family: "Noto Serif KR", serif;
+    font-weight: 600;
+    font-size: 40px;
+    margin: 0 0 1rem;
+  }
+  .resume :global(h1 .name-ko) {
+    font-weight: 800;
+  }
+  .resume :global(h1 .name-en) {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .resume :global(h2) {
+    margin: 4rem 0 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 1.6rem;
+  }
+  .resume :global(h3) {
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.5rem;
+  }
+  .resume :global(h4) {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.55rem;
+    line-height: 1.5;
+  }
+  .resume :global(h5) {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+  }
+  .resume :global(p) {
+    margin: 0 0 1rem;
+  }
+  .resume :global(.information-short) {
+    margin-top: 2.5rem;
+  }
+  .resume :global(.information-short > p:not(:last-child)) {
+    margin-bottom: 1.5rem;
+  }
+  .resume :global(h3 + p) {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .resume :global(ul) {
+    padding-left: 1.3rem;
+    margin: 0 0 1rem;
+  }
+  .resume :global(li) {
+    margin-bottom: 0.65rem;
+  }
+  .resume :global(li > p) {
+    margin: 0;
+  }
+  .resume :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .company {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+  }
+  .company + .company { border-top: 1px solid var(--border); }
+  .resume .company h3 { margin-top: 0; }
+  @media screen and (min-width: 641px) {
+    .resume .company header h3 {
+      font-size: 1.125rem;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 640px), print {
+    .company { display: block; }
+  }
+</style>

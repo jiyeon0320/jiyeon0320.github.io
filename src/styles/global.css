@@ -7,8 +7,9 @@
   --code-bg: #f4f4f5;
   --max-width: 720px;
   /* 본문(한글)은 산세리프, 제목·인용구 등 디스플레이 요소는 세리프로 에디토리얼 대비 */
-  --serif: Georgia, 'Times New Roman', 'Nanum Myeongjo', 'Apple Myungjo',
-    'Batang', serif;
+  --serif:
+    Georgia, 'Times New Roman', 'Nanum Myeongjo', 'Apple Myungjo', 'Batang',
+    serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,8 +29,12 @@
 
 html {
   font-family:
-    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+    'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    'system-ui',
+    system-ui,
+    sans-serif;
   line-height: 1.7;
   -webkit-text-size-adjust: 100%;
 }
