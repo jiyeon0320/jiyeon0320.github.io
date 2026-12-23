@@ -5,7 +5,7 @@
 ## 스택
 
 - [Astro](https://astro.build) — 정적 사이트 생성 (SSG)
-- Content Collections — `src/content/blog/*.md`
+- Content Collections — `content/blog/*.md`
 - Shiki — 코드 하이라이팅
 - GitHub Pages — GitHub Actions로 자동 배포
 
@@ -20,18 +20,21 @@ npm run preview    # 빌드 결과 미리보기
 
 ## 글쓰기
 
-`src/content/blog/` 에 `.md` 파일을 추가하고 push 하면 자동 배포됩니다.
-Obsidian으로 쓰는 방법은 [OBSIDIAN.md](./OBSIDIAN.md) 참고.
+저장소의 `content/`를 Obsidian Vault로 엽니다. `drafts/`에서 초안을 쓰고,
+발행할 글은 `blog/`로 옮겨 커밋한 뒤 `main`에 push 하면 자동 배포됩니다.
+자세한 설정은 [OBSIDIAN.md](./OBSIDIAN.md)를 참고하세요.
 
 ## 구조
 
 ```
+content/             # Obsidian Vault
+  blog/              # 발행 글 (md)
+  drafts/            # 로컬 초안
 src/
-  content/blog/      # 블로그 글 (md)
   content.config.ts  # frontmatter 스키마
   layouts/           # 공통 레이아웃
   components/        # Header, Footer
-  pages/             # index(목록), blog/[...slug], about, rss.xml
+  pages/             # index(목록), blog/[...slug], about
   styles/global.css
 ```
 

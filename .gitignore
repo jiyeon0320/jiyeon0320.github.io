@@ -94,3 +94,9 @@ dist-ssr
 *.sw?
 # Astro
 .astro/
+
+# Obsidian local settings and unpublished drafts
+/content/.obsidian/
+/content/.trash/
+/content/drafts/*
+!/content/drafts/.gitkeep
